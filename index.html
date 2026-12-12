@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>unix32 — Coming Soon</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500&family=Inter:wght@300;400;500&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      background: #030308;
+      color: #d0e8ff;
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    #particles {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .bg-glow {
+      position: fixed;
+      width: 700px;
+      height: 700px;
+      border-radius: 50%;
+      filter: blur(140px);
+      opacity: 0.28;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .bg-glow-1 {
+      background: #00e5ff;
+      top: -280px;
+      left: -180px;
+      animation: float 20s ease-in-out infinite;
+    }
+    .bg-glow-2 {
+      background: #6b21a8;
+      bottom: -300px;
+      right: -120px;
+      animation: float 24s ease-in-out infinite reverse;
+    }
+    .bg-glow-3 {
+      background: #00ff9d;
+      top: 35%;
+      left: 50%;
+      transform: translateX(-50%);
+      opacity: 0.12;
+      animation: pulse 14s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translate(0, 0); }
+      50% { transform: translate(50px, -40px); }
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 0.1; transform: translateX(-50%) scale(1); }
+      50% { opacity: 0.18; transform: translateX(-50%) scale(1.2); }
+    }
+
+    .card {
+      position: relative;
+      z-index: 10;
+      width: min(92vw, 460px);
+      background: rgba(8, 12, 28, 0.78);
+      border: 1px solid rgba(0, 229, 255, 0.22);
+      border-radius: 20px;
+      padding: 44px 36px;
+      backdrop-filter: blur(24px);
+      box-shadow:
+        0 0 0 1px rgba(0, 229, 255, 0.06),
+        0 30px 60px -15px rgba(0, 0, 0, 0.8),
+        0 0 100px rgba(0, 229, 255, 0.07);
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #00e5ff, #a855f7, #00ff9d, transparent);
+      background-size: 200% 100%;
+      animation: scan 5s linear infinite;
+    }
+
+    @keyframes scan {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    .corner {
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      border: 1.5px solid rgba(0, 229, 255, 0.5);
+    }
+    .corner-tl { top: 10px; left: 10px; border-right: none; border-bottom: none; }
+    .corner-tr { top: 10px; right: 10px; border-left: none; border-bottom: none; }
+    .corner-bl { bottom: 10px; left: 10px; border-right: none; border-top: none; }
+    .corner-br { bottom: 10px; right: 10px; border-left: none; border-top: none; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: #00e5ff;
+      background: rgba(0, 229, 255, 0.07);
+      border: 1px solid rgba(0, 229, 255, 0.2);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 26px;
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .badge::before {
+      content: '';
+      width: 5px;
+      height: 5px;
+      background: #00e5ff;
+      border-radius: 50%;
+      box-shadow: 0 0 8px #00e5ff;
+      animation: blink 1.8s ease-in-out infinite;
+    }
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.25; }
+    }
+
+    h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 700;
+      font-size: clamp(1.9rem, 5.5vw, 2.4rem);
+      line-height: 1.2;
+      margin-bottom: 12px;
+      background: linear-gradient(135deg, #ffffff 10%, #00e5ff 55%, #a855f7 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: 1px;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: rgba(180, 210, 240, 0.65);
+      line-height: 1.65;
+      margin-bottom: 32px;
+    }
+
+    /* Unix 时间展示区 */
+    .unix-box {
+      background: rgba(0, 18, 36, 0.7);
+      border: 1px solid rgba(0, 229, 255, 0.18);
+      border-radius: 14px;
+      padding: 20px 16px;
+      text-align: center;
+      margin-bottom: 28px;
+      position: relative;
+      overflow: hidden;
+    }
+    .unix-box::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(0, 229, 255, 0.04), transparent);
+      pointer-events: none;
+    }
+    .unix-label {
+      font-size: 10px;
+      letter-spacing: 2px;
+      color: rgba(140, 180, 220, 0.55);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .unix-value {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(1.8rem, 6vw, 2.3rem);
+      font-weight: 700;
+      color: #00e5ff;
+      text-shadow: 0 0 20px rgba(0, 229, 255, 0.45);
+      letter-spacing: 2px;
+    }
+    .unix-sub {
+      font-size: 11px;
+      color: rgba(140, 180, 220, 0.45);
+      margin-top: 6px;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .mystery {
+      font-size: 13px;
+      color: rgba(160, 200, 240, 0.5);
+      text-align: center;
+      line-height: 1.6;
+      margin-bottom: 28px;
+      font-style: italic;
+    }
+
+    .form {
+      display: flex;
+      gap: 10px;
+    }
+    .form input {
+      flex: 1;
+      background: rgba(0, 12, 28, 0.75);
+      border: 1px solid rgba(0, 229, 255, 0.22);
+      border-radius: 11px;
+      padding: 13px 16px;
+      color: #d0e8ff;
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.25s, box-shadow 0.25s;
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .form input::placeholder {
+      color: rgba(130, 170, 210, 0.35);
+    }
+    .form input:focus {
+      border-color: #00e5ff;
+      box-shadow: 0 0 0 3px rgba(0, 229, 255, 0.12);
+    }
+    .form button {
+      background: linear-gradient(135deg, #00e5ff, #7c3aed);
+      border: none;
+      border-radius: 11px;
+      padding: 0 20px;
+      color: #030308;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      white-space: nowrap;
+      letter-spacing: 0.5px;
+    }
+    .form button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 22px rgba(0, 229, 255, 0.3);
+    }
+
+    .footer {
+      margin-top: 28px;
+      font-size: 11px;
+      color: rgba(120, 160, 200, 0.35);
+      text-align: center;
+      letter-spacing: 1px;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    @media (max-width: 480px) {
+      .card { padding: 36px 22px; }
+      .form { flex-direction: column; }
+      .form button { padding: 13px; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="particles"></canvas>
+  <div class="bg-glow bg-glow-1"></div>
+  <div class="bg-glow bg-glow-2"></div>
+  <div class="bg-glow bg-glow-3"></div>
+
+  <div class="card">
+    <div class="corner corner-tl"></div>
+    <div class="corner corner-tr"></div>
+    <div class="corner corner-bl"></div>
+    <div class="corner corner-br"></div>
+
+    <div class="badge">Protocol Initializing</div>
+    <h1>unix32</h1>
+    <p class="subtitle">
+      一组被封印的收藏级代币。<br>
+      创世区块尚未公开。
+    </p>
+
+    <div class="unix-box">
+      <div class="unix-label">Current Unix Epoch</div>
+      <div class="unix-value" id="unix">0000000000</div>
+      <div class="unix-sub" id="human">—</div>
+    </div>
+
+    <p class="mystery">
+      The vault opens when the numbers align.<br>
+      No countdown. Only the epoch.
+    </p>
+
+    <form class="form" onsubmit="return handleSubmit(event)">
+      <input type="email" placeholder="enter@signal.xyz" required />
+      <button type="submit">Signal</button>
+    </form>
+
+    <div class="footer">unix32.com · sealed</div>
+  </div>
+
+  <script>
+    // 粒子系统
+    const canvas = document.getElementById('particles');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    let w, h;
+
+    function resize() {
+      w = canvas.width = window.innerWidth;
+      h = canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    class Particle {
+      constructor() { this.reset(); }
+      reset() {
+        this.x = Math.random() * w;
+        this.y = Math.random() * h;
+        this.size = Math.random() * 1.6 + 0.3;
+        this.speedX = (Math.random() - 0.5) * 0.35;
+        this.speedY = (Math.random() - 0.5) * 0.35;
+        this.alpha = Math.random() * 0.45 + 0.08;
+        this.color = Math.random() > 0.55 ? '#00e5ff' : (Math.random() > 0.5 ? '#a855f7' : '#00ff9d');
+      }
+      update() {
+        this.x += this.speedX;
+        this.y += this.speedY;
+        if (this.x < 0 || this.x > w || this.y < 0 || this.y > h) this.reset();
+      }
+      draw() {
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fillStyle = this.color;
+        ctx.globalAlpha = this.alpha;
+        ctx.fill();
+        ctx.globalAlpha = 1;
+      }
+    }
+
+    function initParticles() {
+      particles = [];
+      const count = Math.min(Math.floor((w * h) / 9500), 110);
+      for (let i = 0; i < count; i++) particles.push(new Particle());
+    }
+    initParticles();
+    window.addEventListener('resize', initParticles);
+
+    function animate() {
+      ctx.clearRect(0, 0, w, h);
+      for (let i = 0; i < particles.length; i++) {
+        for (let j = i + 1; j < particles.length; j++) {
+          const dx = particles[i].x - particles[j].x;
+          const dy = particles[i].y - particles[j].y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < 100) {
+            ctx.beginPath();
+            ctx.strokeStyle = `rgba(0, 229, 255, ${0.1 * (1 - dist / 100)})`;
+            ctx.lineWidth = 0.5;
+            ctx.moveTo(particles[i].x, particles[i].y);
+            ctx.lineTo(particles[j].x, particles[j].y);
+            ctx.stroke();
+          }
+        }
+      }
+      particles.forEach(p => { p.update(); p.draw(); });
+      requestAnimationFrame(animate);
+    }
+    animate();
+
+    // 实时 Unix 时间
+    function updateUnix() {
+      const now = Math.floor(Date.now() / 1000);
+      document.getElementById('unix').textContent = now;
+      const d = new Date(now * 1000);
+      document.getElementById('human').textContent = d.toISOString().replace('T', ' ').slice(0, 19) + ' UTC';
+    }
+    updateUnix();
+    setInterval(updateUnix, 1000);
+
+    function handleSubmit(e) {
+      e.preventDefault();
+      const email = e.target.querySelector('input').value;
+      alert('Signal received: ' + email + '\n（当前仅前端演示）');
+      e.target.reset();
+      return false;
+    }
+  </script>
+</body>
+</html>
