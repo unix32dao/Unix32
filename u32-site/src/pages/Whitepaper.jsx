@@ -2,6 +2,7 @@ import React, { memo, useState, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
+import DOMPurify from 'dompurify';
 import jsPDF from 'jspdf';
 import autoTable from 'jspdf-autotable';
 import { logoBase64 } from '/public/images/logo';
@@ -44,12 +45,11 @@ const loadFont = async (doc, fontName, regularPath, boldPath, lang) => {
 
 const cleanContent = (text, preserveHtml = false) => {
   if (preserveHtml) {
-    return text
-      .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
-      .replace(/`(.*?)`/g, '<code>$1</code>')
-      .replace(/\\geqslant/g, '≥')
-      .replace(/’/g, "'")
-      .trim();
+    const html = String(text || '').trim();
+    return DOMPurify.sanitize(html, {
+      ALLOWED_TAGS: ['strong', 'code', 'em', 'b', 'br', 'a'],
+      ALLOWED_ATTR: ['href', 'target', 'rel'],
+    });
   }
   return text
     .replace(/\*\*(.*?)\*\*/g, '$1')

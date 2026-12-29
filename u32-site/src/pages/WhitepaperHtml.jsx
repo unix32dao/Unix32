@@ -1,6 +1,7 @@
 import React, { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Helmet } from 'react-helmet-async';
+import DOMPurify from 'dompurify';
 import { useWhitepaperSections } from '../data/whitepaperSections';
 import ContractAddresses from '../components/ContractAddresses';
 
@@ -15,10 +16,12 @@ const cleanContent = (text, preserveLineBreaks = true) => {
     .replace(/’/g, "'")
     .trim();
 
-  if (preserveLineBreaks) {
-    return cleaned.replace(/\n/g, '<br />');
-  }
-  return cleaned;
+  const html = preserveLineBreaks ? cleaned.replace(/
+/g, '<br />') : cleaned;
+  return DOMPurify.sanitize(html, {
+    ALLOWED_TAGS: ['strong', 'code', 'em', 'b', 'br', 'a'],
+    ALLOWED_ATTR: ['href', 'target', 'rel'],
+  });
 };
 
 function WhitepaperHtml() {
