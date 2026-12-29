@@ -1,0 +1,22 @@
+{
+ "rpc": "https://bsc-testnet-dataseed.bnbchain.org",
+ "token": "0x<U32 testnet address after deploy>",
+ "from_block": null,
+ "out_dir": "logs/testnet",
+ "large_threshold_tokens": 10000000,
+ "confirmations": 2,
+ "chunk_blocks": 2000,
+ "poll_seconds": 5,
+ "scan_failed_txs": true,
+ "known_spenders": [
+  "0xD99D1c33F9fC3444f8101754aBC46c52416550D1"
+ ],
+ "labels": {
+  "0xd15AD61C7f3E2d27bA173C5A524A257A18879D17": "LP",
+  "0xDCA853b0336D1a6379eE1AbBcdBdBB75768F670e": "COMMUNITY",
+  "0x0ab6a405c7c97428BFa4fACa48FDe9a26bd27835": "ECOSYSTEM",
+  "0x22818009936fDbF1082098b316Ad5c02709dEe9b": "OPS",
+  "0x2eecF93A7C7b9AA2824c577aAcBe6a9484312E17": "DEPLOYER",
+  "0xD99D1c33F9fC3444f8101754aBC46c52416550D1": "PancakeV2Router(testnet)"
+ }
+}

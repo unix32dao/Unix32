@@ -1,0 +1,51 @@
+.max-unix-time-display {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background-color: #f9f9f9; /* 可根据网站主题调整 */
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.max-unix-time-display h1 {
+  font-size: 2rem;
+  margin-bottom: 10px;
+  color: #333; /* 可根据网站主题调整 */
+}
+
+.time-box {
+  text-align: center;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+.time-header {
+  font-size: 1.2rem;
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+.time-content .scifi-text {
+  font-size: 10vw; /* 自适应字体大小 */
+  font-weight: bold;
+  background: linear-gradient(45deg, #19e6ff, #00b7eb, #f0f, #ffbd00, #2fff00);
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: scifiGradient 5s ease infinite;
+}
+
+.time-footer {
+  font-size: 0.9rem;
+  color: #666;
+  margin-top: 10px;
+}
+
+@keyframes scifiGradient {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}

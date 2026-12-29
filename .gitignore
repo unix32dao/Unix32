@@ -1,0 +1,64 @@
+﻿# Secrets & local environment
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*secret*
+*private*
+
+# Backups, incoming, temp
+_backup/
+_incoming/
+**/backup/
+**/backup_images_old/
+*.bak
+*.bak-*
+*.zip
+*.tar.gz
+
+# Python / Node / Foundry build & deps
+venv/
+__pycache__/
+*.pyc
+node_modules/
+**/node_modules/
+u32-site/dist/
+u32-site/dist-demo97/
+u32-site/raw-images/
+u32-kit/out/
+u32-kit/cache/
+u32-kit/broadcast/
+u32-kit/frontend.patch
+u32-kit/lib/
+
+# Runtime artifacts, logs, local DBs, binaries
+run/
+panel/cloudflared.exe
+panel/webview_data/
+*.log
+*.log.old
+*.pid
+*.sqlite3
+*.db
+*.db-shm
+*.db-wal
+tg-bot/offset.txt
+tg-bot/stats.json
+tg-bot/selftest.json
+
+# Large local screenshots
+docs/shots/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Wallets, keystores, passwords, runtime logs & sim outputs
+**/testnet-wallets/
+u32-kit/testnet-wallets/
+**/.password
+*.keystore
+u32-kit/logs/
+u32-kit/sim/out/

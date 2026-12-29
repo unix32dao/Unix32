@@ -1,0 +1,31 @@
+{
+  "faqItems": [
+    {
+      "question": "What is Unix32?",
+      "keywords": [
+        "unix32",
+        "u32",
+        "what is"
+      ],
+      "answer": "Unix32 (U32) is a fixed-supply BEP-20 token on BNB Smart Chain with 2,147,483,647 U32, themed on the Unix 32-bit timestamp limit (2038)."
+    },
+    {
+      "question": "What is the total supply of U32?",
+      "keywords": [
+        "total supply",
+        "u32 supply",
+        "how many u32"
+      ],
+      "answer": "The total supply of U32 is 2,147,483,647 tokens."
+    },
+    {
+      "question": "How are U32 tokens distributed?",
+      "keywords": [
+        "u32 distribution",
+        "tokenomics",
+        "allocation"
+      ],
+      "answer": "U32 tokens are distributed as follows: 50% PancakeSwap liquidity, 35% community airdrop/events pool, 13% public ecosystem treasury, 2% operations treasury, and 0% team."
+    }
+  ]
+}
