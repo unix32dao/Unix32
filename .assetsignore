@@ -1,0 +1,31 @@
+# Cloudflare Workers Static Assets: files excluded from the public site.
+# Public site files kept: index.html, 404.html, _headers, assets/, fonts/, images/,
+# favicons/icons, *.webp at root, robots.txt, sitemap.xml, site.webmanifest
+.git
+.github
+.gitignore
+.gitattributes
+.assetsignore
+wrangler.jsonc
+wrangler.toml
+wrangler.json
+node_modules
+venv
+run
+_backup
+_incoming
+docs
+panel
+tg-bot
+u32-kit
+u32-site
+*.bat
+*.ps1
+*.py
+*.pyw
+*.md
+LICENSE
+package.json
+package-lock.json
+.env
+.env.*
