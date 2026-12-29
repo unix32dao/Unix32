@@ -16,8 +16,7 @@ const cleanContent = (text, preserveLineBreaks = true) => {
     .replace(/’/g, "'")
     .trim();
 
-  const html = preserveLineBreaks ? cleaned.replace(/
-/g, '<br />') : cleaned;
+  const html = preserveLineBreaks ? cleaned.replace(/\n/g, '<br />') : cleaned;
   return DOMPurify.sanitize(html, {
     ALLOWED_TAGS: ['strong', 'code', 'em', 'b', 'br', 'a'],
     ALLOWED_ATTR: ['href', 'target', 'rel'],

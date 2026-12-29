@@ -45,7 +45,12 @@ const loadFont = async (doc, fontName, regularPath, boldPath, lang) => {
 
 const cleanContent = (text, preserveHtml = false) => {
   if (preserveHtml) {
-    const html = String(text || '').trim();
+    const html = String(text || '')
+      .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+      .replace(/`(.*?)`/g, '<code>$1</code>')
+      .replace(/\\geqslant/g, '≥')
+      .replace(/’/g, "'")
+      .trim();
     return DOMPurify.sanitize(html, {
       ALLOWED_TAGS: ['strong', 'code', 'em', 'b', 'br', 'a'],
       ALLOWED_ATTR: ['href', 'target', 'rel'],
