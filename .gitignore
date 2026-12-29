@@ -62,3 +62,12 @@ u32-kit/testnet-wallets/
 *.keystore
 u32-kit/logs/
 u32-kit/sim/out/
+
+# Internal-only: local panel, bot, contract kit, internal notes and helper scripts
+# (kept on this computer, not published to the public GitHub repository)
+docs/
+panel/
+tg-bot/
+u32-kit/
+*.bat
+u32-site/IMAGES_TODO.md

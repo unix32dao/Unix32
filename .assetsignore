@@ -29,3 +29,12 @@ package.json
 package-lock.json
 .env
 .env.*
+_redirects
+*.log
+*.bak
+*.zip
+*.sqlite3
+*.db
+*.pem
+*.key
+*secret*

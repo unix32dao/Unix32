@@ -1,13 +1,13 @@
 # Unix32 website
 
-React 18 + Vite 6 website. Contracts are **not deployed**; wallet transactions are disabled in this preview. The configured target network is Arbitrum One (42161).
+React 18 + Vite 6 website. The token contract is deployed on BNB Smart Chain testnet (chain 97). The configured target network is BSC testnet (97).
 
 ## Windows startup
 
 Use Node.js 22 or 24. Open CMD or PowerShell in the project directory:
 
 ```powershell
-cd D:\TX\Unix32
+cd C:\Unix32\u32-site
 npm.cmd ci
 npm.cmd run dev
 ```
@@ -26,10 +26,10 @@ npm.cmd run preview
 
 Keep the existing `.env`. For a fresh checkout, copy `.env.example` to `.env`. Never put private keys or secrets in VITE_* variables: Vite includes these in browser code.
 
-- VITE_CHAIN_ID: 42161 (Arbitrum One). Also supports 56 and 97 for explicitly configured BSC deployments.
+- VITE_CHAIN_ID: 97 (BSC testnet). Use 56 for a BSC mainnet deployment.
 - VITE_RPC_URL / VITE_EXPLORER_URL: must match that chain; explorer URL is the root, without /tx.
 - VITE_WALLETCONNECT_PROJECT_ID: optional; without it, browser-wallet connection remains available.
-- VITE_CONTRACT_ADDRESS / VITE_USDT_ADDRESS / VITE_U32G_ADDRESS: intentionally blank until deployment.
+- VITE_CONTRACT_ADDRESS: the deployed U32 token contract (BSC testnet: 0x0265276Af8E3a906EB23419B919B0aE13D3d3fB0).
 - VITE_PAYMENT_CONFIG_CONFIRMED: false for preview. Do not enable until deployment addresses, payment-token decimals, U32 pricing units, ABI and transaction behavior have been verified together.
 
 Restart Vite after changing environment settings. The network configuration is shared by wallet setup, purchases, help and contract links. Empty governance configuration displays an explanatory message.
